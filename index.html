@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pytanie dla rodziców — Motor</title>
+  <style>
+    :root{
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --bg-color: #0f172a;
+      --card-color: #1e293b;
+      --text-color: #f1f5f9;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+    }
+    body{
+      max-width:600px;
+      margin:40px auto;
+      padding:24px;
+      background:var(--bg-color);
+      color:var(--text-color);
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pytanie dla rodziców — Motor</title>
+  <style>
+    :root{
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --bg-color: #0f172a;
+      --card-color: #1e293b;
+      --text-color: #f1f5f9;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+    }
+    body{
+      max-width:600px;
+      margin:40px auto;
+      padding:24px;
+      background:var(--bg-color);
+      color:var(--text-color);
+      border-radius:16px;
+      box-shadow:0 0 25px rgba(0,0,0,0.5);
+      transition: background 0.3s ease;
+    }
+    h1{
+      font-size:1.8rem;
+      text-align:center;
+      margin-bottom:20px;
+      color:var(--accent);
+      text-shadow:0 0 6px rgba(56,189,248,0.4);
+    }
+    .card{
+      background:var(--card-color);
+      padding:24px;
+      border-radius:14px;
+      margin-bottom:20px;
+      box-shadow:0 4px 15px rgba(0,0,0,0.4);
+      animation:fadeIn 0.5s ease;
+      text-align:center;
+    }
+    .choices{
+      display:flex;
+      justify-content:center;
+      gap:40px;
+      margin-top:10px;
+    }
+    label.choice{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      width:100px;
+      height:50px;
+      border-radius:10px;
+      background:#334155;
+      border:1px solid transparent;
+      cursor:pointer;
+      color:#e2e8f0;
+      font-size:1.1rem;
+      transition:all 0.2s ease;
+      user-select:none;
+    }
+    label.choice:hover{
+      background:#475569;
+      border-color:var(--accent);
+      color:var(--accent);
+    }
+    input[type=checkbox]{display:none;}
+    input[type=checkbox]:checked + span{
+      color:var(--accent);
+      text-shadow:0 0 8px rgba(56,189,248,0.7);
+    }
+    button{
+      display:block;
+      width:100%;
+      padding:12px;
+      margin-top:10px;
+      border-radius:10px;
+      border:none;
+      cursor:pointer;
+      background:var(--accent);
+      color:#0f172a;
+      font-size:1.1rem;
+      font-weight:600;
+      transition:background 0.2s ease, transform 0.2s ease;
+    }
+    button:hover{background:var(--accent-hover);transform:scale(1.03);}
+    #summary{
+      white-space:pre-wrap;
+      margin-top:16px;
+      background:#1e293b;
+      padding:16px;
+      border-radius:10px;
+      color:var(--accent);
+      text-align:center;
+      font-size:1.1rem;
+      display:none;
+      box-shadow:0 0 10px rgba(56,189,248,0.2);
+    }
+    @keyframes fadeIn {from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+  </style>
+</head>
+<body>
+  <h1>🚀 Czy pozwolicie mi jeździć na motorze?</h1>
+
+  <div class="card" id="motorQuestion">
+      <div class="choices">
+        <label class="choice"><input type="checkbox" data-value="Tak"><span>Tak</span></label>
+        <label class="choice"><input type="checkbox" data-value="Nie"><span>Nie</span></label>
+      </div>
+  </div>
+
+  <button id="saveBtn">💾 Zapisz odpowiedź</button>
+  <div id="summary" class="card"></div>
+
+  <script>
+    const question = document.getElementById('motorQuestion');
+
+    // Upewniamy się, że tylko jeden checkbox może być zaznaczony naraz
+    question.addEventListener('change', e => {
+      const target = e.target;
+      if (target.tagName.toLowerCase() !== 'input') return;
+      const checkboxes = question.querySelectorAll('input[type=checkbox]');
+      if (target.checked) {
+        checkboxes.forEach(cb => { if (cb !== target) cb.checked = false; });
+      }
+    });
+
+    document.getElementById('saveBtn').addEventListener('click', () => {
+      const checked = question.querySelector('input[type=checkbox]:checked');
+      const answer = checked ? checked.dataset.value : 'Brak odpowiedzi';
+      const data = { answer, timestamp: new Date().toLocaleString() };
+      localStorage.setItem('motorPermission', JSON.stringify(data));
+      const summary = document.getElementById('summary');
+      summary.textContent = '📝 Odpowiedź: ' + answer + '\n⏰ Zapisano: ' + data.timestamp;
+      summary.style.display = 'block';
+    });
+  </script>
+</body>
+</html>
